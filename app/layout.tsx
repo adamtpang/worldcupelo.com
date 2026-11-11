@@ -1,7 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Analytics } from "@vercel/analytics/react";
 import NewsBanner, { type NewsItem } from "@/components/NewsBanner";
 import Emblem from "@/components/Emblem";
 import {
@@ -12,12 +11,14 @@ import {
 } from "@/lib/tournament";
 import { getWinnerMarket } from "@/lib/polymarket";
 import { TEAMS } from "@/lib/teams";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "World Cup Elo · Live ELO Ratings for National Teams",
   description:
     "Live Elo ratings for every men's national football team. Track form heading into the 2026 World Cup, compare any two teams head-to-head, and follow ratings updates after every international match.",
   metadataBase: new URL("https://worldcupelo.com"),
+  alternates: { canonical: "/" },
   openGraph: {
     title: "World Cup Elo",
     description: "Elo ratings for every men's national football team",
@@ -146,13 +147,17 @@ export default async function RootLayout({
         />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://worldcupelo.com/#website\",\"url\":\"https://worldcupelo.com\",\"name\":\"World Cup Elo\",\"description\":\"Live Elo ratings for every men's national football team.\",\"publisher\":{\"@id\":\"https://worldcupelo.com/#organization\"}},{\"@type\":\"Organization\",\"@id\":\"https://worldcupelo.com/#organization\",\"name\":\"World Cup Elo\",\"url\":\"https://worldcupelo.com\"}]}" }}
+        />
+        <Script id="posthog-fleet" strategy="afterInteractive">{`(function(){if(window.__posthogFleet)return;window.__posthogFleet=1;var s=document.createElement('script');s.async=true;s.src='https://us-assets.i.posthog.com/static/array.js';s.onload=function(){if(!window.posthog||!window.posthog.init)return;window.posthog.init('phc_FCpCP9mIsb9IcxpX0Qqi6FmJ48sVvscAYIrZmtRHIq4',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only',capture_pageview:'history_change',capture_pageleave:true,autocapture:false,disable_session_recording:true,disable_surveys:true,loaded:function(p){p.register({site:location.hostname})}});};document.head.appendChild(s);})();`}</Script>
         <div className="min-h-screen flex flex-col">
           <NewsBanner items={liveItems} />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
         </div>
-        <Analytics />
       </body>
     </html>
   );
