@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONFEDERATIONS, ratingTier, flagUrl } from "@/lib/teams";
+import { CONFEDERATIONS, ratingTier, flagUrl, RATINGS_SOURCE } from "@/lib/teams";
 import { getTournament, upcoming, type Fixture } from "@/lib/tournament";
 import RankingsTable from "@/components/RankingsTable";
 
@@ -160,7 +160,7 @@ export default async function HomePage() {
   const strip = todays.length ? todays : upcoming(t, 4);
   const isToday = todays.length > 0;
 
-  const lastUpdated = new Date(t.updatedAt).toLocaleString("en-US", {
+  const lastUpdated = new Date(`${RATINGS_SOURCE.asOf}T00:00:00Z`).toLocaleString("en-US", {
     month: "short",
     day: "numeric",
     timeZone: "UTC",
@@ -246,11 +246,11 @@ export default async function HomePage() {
               Global Rankings
             </h2>
             <p className="text-zinc-500 text-sm mt-0.5">
-              All {t.liveTeams.length} men's national teams by live Elo rating
+              {t.liveTeams.length} national teams by Elo rating, with world ranks among all {RATINGS_SOURCE.ratedTeams} rated teams
             </p>
           </div>
           <div className="hidden sm:flex items-center gap-1 text-[11px] text-zinc-500 font-mono uppercase tracking-wider">
-            Updated · {lastUpdated}
+            Ratings as of · {lastUpdated}
           </div>
         </div>
         <RankingsTable teams={t.liveTeams} />

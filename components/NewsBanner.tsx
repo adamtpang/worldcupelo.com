@@ -15,7 +15,7 @@ const NEWS: NewsItem[] = [
   },
   {
     emoji: "🥇",
-    text: "Spain tops the global Elo rankings at 2171",
+    text: "Spain tops the global Elo rankings at 2287 (12 Nov 2026)",
     href: "/team/esp",
   },
   {
@@ -30,7 +30,7 @@ const NEWS: NewsItem[] = [
   },
   {
     emoji: "🔥",
-    text: "Argentina (2113) and France (2063) lead the chasing pack",
+    text: "Argentina (2175) and England (2146) lead the chasing pack",
     href: "/team/arg",
   },
   {

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { TEAMS } from "@/lib/teams";
 
 export const runtime = "edge";
 export const alt = "World Cup Elo";
@@ -25,8 +26,8 @@ export default async function Image() {
           <span>⚽</span> WORLDCUPELO
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ fontSize: 96, fontWeight: 900, lineHeight: 1, letterSpacing: -2 }}>
-            Elo ratings for{" "}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 24, fontSize: 96, fontWeight: 900, lineHeight: 1, letterSpacing: -2 }}>
+            <span>Elo ratings for</span>
             <span style={{ background: "linear-gradient(135deg, #f4d04a, #d4af37, #b78821)", backgroundClip: "text", color: "transparent" }}>
               every national team.
             </span>
@@ -36,15 +37,12 @@ export default async function Image() {
           </div>
         </div>
         <div style={{ display: "flex", gap: 16, fontSize: 28 }}>
-          <span>🇪🇸 2171</span>
-          <span style={{ color: "#3a3a40" }}>·</span>
-          <span>🇦🇷 2113</span>
-          <span style={{ color: "#3a3a40" }}>·</span>
-          <span>🇫🇷 2063</span>
-          <span style={{ color: "#3a3a40" }}>·</span>
-          <span>🏴󠁧󠁢󠁥󠁮󠁧󠁿 2042</span>
-          <span style={{ color: "#3a3a40" }}>·</span>
-          <span>🇧🇷 1979</span>
+          {TEAMS.slice(0, 5).map((t, i) => (
+            <span key={t.code} style={{ display: "flex", gap: 16 }}>
+              {i > 0 && <span style={{ color: "#3a3a40" }}>·</span>}
+              <span>{`${t.flag} ${t.rating}`}</span>
+            </span>
+          ))}
         </div>
       </div>
     ),

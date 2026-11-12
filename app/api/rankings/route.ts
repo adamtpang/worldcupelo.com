@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { TEAMS, type Confederation } from "@/lib/teams";
+import { TEAMS, RATINGS_SOURCE, type Confederation } from "@/lib/teams";
 
 // GET /api/rankings?confederation=UEFA&limit=50
 export function GET(request: Request) {
@@ -16,7 +16,7 @@ export function GET(request: Request) {
   }
 
   return NextResponse.json({
-    updated: new Date().toISOString(),
+    updated: RATINGS_SOURCE.asOf,
     count: teams.length,
     source: "World Football Elo Ratings",
     teams: teams.map((t) => ({

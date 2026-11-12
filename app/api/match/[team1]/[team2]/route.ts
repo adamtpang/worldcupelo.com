@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getTeam } from "@/lib/teams";
+import { getTeam, RATINGS_SOURCE } from "@/lib/teams";
 import { matchProbabilities, expectedSupremacy, HOME_ADVANTAGE } from "@/lib/elo";
 
 // GET /api/match/ESP/BRA?venue=neutral|home
@@ -24,7 +24,7 @@ export async function GET(
   const probs = matchProbabilities(a.rating, b.rating, ha);
 
   return NextResponse.json({
-    updated: new Date().toISOString(),
+    updated: RATINGS_SOURCE.asOf,
     venue,
     homeAdvantage: ha,
     teamA: { name: a.name, code: a.code, elo: a.rating },

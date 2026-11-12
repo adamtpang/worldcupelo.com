@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { TEAMS, getTeam } from "@/lib/teams";
+import { TEAMS, getTeam, RATINGS_SOURCE } from "@/lib/teams";
 import { matchProbabilities } from "@/lib/elo";
 
 export const dynamic = "force-static";
@@ -33,7 +33,7 @@ export async function GET(
     }));
 
   return NextResponse.json({
-    updated: new Date().toISOString(),
+    updated: RATINGS_SOURCE.asOf,
     team: {
       rank: team.rank,
       name: team.name,

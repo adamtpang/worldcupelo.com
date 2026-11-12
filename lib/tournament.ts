@@ -5,7 +5,7 @@
 // Falls back to the bundled snapshot in data/worldcup2026.json if the fetch
 // fails, so the site always renders.
 
-import { TEAMS, type Team } from "@/lib/teams";
+import { TEAMS, PRE_WORLD_CUP_RATINGS, type Team } from "@/lib/teams";
 import { updateElo, matchProbabilities } from "@/lib/elo";
 import bundled from "@/data/worldcup2026.json";
 
@@ -194,11 +194,13 @@ async function fetchFeed(): Promise<RawFeed> {
 function build(feed: RawFeed): Tournament {
   const teamByCode = new Map(TEAMS.map((t) => [t.code, t]));
 
-  // live ratings start from the Jan-2026 baseline
+  // The replay starts from the frozen Jan-2026 baseline, not the current ratings,
+  // so tournament results are not counted on top of ratings that already include them.
   const ratings: Record<string, LiveRating> = {};
   for (const t of TEAMS) {
+    const base = PRE_WORLD_CUP_RATINGS[t.code] ?? t.rating;
     ratings[t.code] = {
-      code: t.code, base: t.rating, rating: t.rating, delta: 0, playedCount: 0,
+      code: t.code, base, rating: base, delta: 0, playedCount: 0,
     };
   }
 
@@ -356,17 +358,10 @@ function build(feed: RawFeed): Tournament {
       fixtures: fixtures.filter((f) => f.stage === "group" && f.group === id),
     }));
 
-  // ---- live team list, re-ranked ----
-  const liveTeams: Team[] = TEAMS.map((t) => ({
-    ...t,
-    rating: Math.round(ratings[t.code]?.rating ?? t.rating),
-    peakRating: Math.max(
-      t.peakRating ?? t.rating,
-      Math.round(ratings[t.code]?.rating ?? t.rating)
-    ),
-  }))
-    .sort((a, b) => b.rating - a.rating)
-    .map((t, i) => ({ ...t, rank: i + 1 }));
+  // ---- current team list ----
+  // The tournament is over, so current views use the published ratings in TEAMS
+  // (which already include every World Cup result) rather than the replay.
+  const liveTeams: Team[] = [...TEAMS].sort((a, b) => a.rank - b.rank || b.rating - a.rating);
 
   // ---- current stage label ----
   const nextUnplayed = fixtures.find((f) => !f.played);

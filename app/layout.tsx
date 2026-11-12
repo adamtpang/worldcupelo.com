@@ -114,7 +114,7 @@ async function buildLiveItems(t: Tournament): Promise<NewsItem[]> {
   if (top) {
     items.push({
       emoji: "🥇",
-      text: `${top.name} leads the live Elo rankings at ${top.rating}`,
+      text: `${top.name} leads the world Elo rankings at ${top.rating}`,
       href: `/team/${top.code.toLowerCase()}`,
     });
   }
