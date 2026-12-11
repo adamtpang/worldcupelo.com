@@ -3,7 +3,8 @@ import { CONFEDERATIONS, ratingTier, flagUrl, RATINGS_SOURCE } from "@/lib/teams
 import { getTournament, upcoming, type Fixture } from "@/lib/tournament";
 import RankingsTable from "@/components/RankingsTable";
 
-export const revalidate = 1800;
+// Tournament is finished (104/104 played), data is frozen: regenerate daily.
+export const revalidate = 86400;
 
 function kickoffEt(iso: string): string {
   return (

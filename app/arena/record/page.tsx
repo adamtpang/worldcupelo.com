@@ -6,7 +6,8 @@ import type { Metadata } from "next";
 import { getTournament } from "@/lib/tournament";
 import RecordClient, { type RecordFixture } from "@/components/RecordClient";
 
-export const revalidate = 1800;
+// Tournament is finished (104/104 played), data is frozen: regenerate daily.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "My record · Elo Arena",

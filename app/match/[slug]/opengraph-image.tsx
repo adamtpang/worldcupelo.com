@@ -1,11 +1,18 @@
 import { ImageResponse } from "next/og";
-import { getTournament, type Fixture } from "@/lib/tournament";
+import { getTournament, getTournamentStatic, type Fixture } from "@/lib/tournament";
 import { ISO2 } from "@/lib/teams";
 
-export const runtime = "edge";
 export const alt = "World Cup 2026 match card · Elo odds on worldcupelo.com";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+// Prerender one card per fixture at build (same slugs as the match page)
+// and refresh daily, instead of rendering an image on every request.
+export const revalidate = 86400;
+
+export function generateStaticParams() {
+  return getTournamentStatic().fixtures.map((f) => ({ slug: f.slug }));
+}
 
 const BG = "linear-gradient(135deg, #0a0a0b 0%, #16161a 60%, #1a1410 100%)";
 const MINUS = "−";

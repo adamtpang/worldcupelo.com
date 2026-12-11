@@ -38,12 +38,12 @@ type GammaEvent = { slug: string; markets?: GammaMarket[] };
 /**
  * Live World Cup winner probabilities from Polymarket, sorted descending.
  * Returns null when the API is unreachable so callers can degrade gracefully.
- * ISR-cached for 15 minutes.
+ * ISR-cached for 24 hours (the market is settled now the final is played).
  */
 export async function getWinnerMarket(): Promise<MarketPrice[] | null> {
   try {
     const res = await fetch(`${GAMMA}/events?slug=${EVENT_SLUG}`, {
-      next: { revalidate: 900 },
+      next: { revalidate: 86400 },
     });
     if (!res.ok) return null;
     const events = (await res.json()) as GammaEvent[];

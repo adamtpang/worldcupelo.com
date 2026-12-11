@@ -7,7 +7,8 @@ import {
   type Fixture,
 } from "@/lib/tournament";
 
-export const revalidate = 1800;
+// Tournament is finished (104/104 played), data is frozen: regenerate daily.
+export const revalidate = 86400;
 
 const SITE = "https://worldcupelo.com";
 

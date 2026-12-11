@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import { TEAMS, RATINGS_SOURCE, type Confederation } from "@/lib/teams";
 
+// Output depends only on bundled ratings, so let the CDN cache each URL
+// (query string included) for a day and serve stale for a week while it refreshes.
+const CACHE = {
+  "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+};
+
 // GET /api/rankings?confederation=UEFA&limit=50
 export function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -29,5 +35,5 @@ export function GET(request: Request) {
       host: !!t.host,
       worldCupTitles: t.wcTitles ?? 0,
     })),
-  });
+  }, { headers: CACHE });
 }

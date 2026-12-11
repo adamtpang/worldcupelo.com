@@ -9,6 +9,7 @@ import {
   type Fixture,
 } from "@/lib/tournament";
 
+// Kept at 30 min so the "Today" date heading rolls over on time.
 export const revalidate = 1800;
 
 export const metadata: Metadata = {

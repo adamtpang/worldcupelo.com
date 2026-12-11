@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { TEAMS } from "@/lib/teams";
 
-export const runtime = "edge";
 export const alt = "World Cup Elo";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

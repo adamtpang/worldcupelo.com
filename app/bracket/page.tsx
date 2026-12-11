@@ -11,7 +11,8 @@ import { goalStats } from "@/lib/stats";
 import { getWinnerMarket } from "@/lib/polymarket";
 import { flagUrl } from "@/lib/teams";
 
-export const revalidate = 1800;
+// Tournament is finished (104/104 played), data is frozen: regenerate daily.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "World Cup 2026 bracket · road to the final · World Cup Elo",

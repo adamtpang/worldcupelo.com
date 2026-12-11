@@ -18,6 +18,9 @@ import {
   teamHighlightsUrl,
 } from "@/lib/players";
 
+// Tournament is finished, data is frozen: regenerate daily.
+export const revalidate = 86400;
+
 export function generateStaticParams() {
   return TEAMS.map((t) => ({ code: t.code.toLowerCase() }));
 }

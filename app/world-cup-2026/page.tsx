@@ -2,7 +2,8 @@ import Link from "next/link";
 import { CONFEDERATIONS, flagUrl, type Team } from "@/lib/teams";
 import { getTournament, type Fixture, type Stage } from "@/lib/tournament";
 
-export const revalidate = 1800;
+// Tournament is finished (104/104 played), data is frozen: regenerate daily.
+export const revalidate = 86400;
 
 export const metadata = {
   title: "World Cup 2026 · Elo-Based Predictions",

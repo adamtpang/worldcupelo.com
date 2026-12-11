@@ -9,7 +9,8 @@ import type { Metadata } from "next";
 import { getTournament } from "@/lib/tournament";
 import { runAgent } from "@/lib/agent";
 
-export const revalidate = 1800;
+// Tournament is finished (104/104 played), data is frozen: regenerate daily.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Kelly · the Elo-edge trading agent · World Cup Elo",

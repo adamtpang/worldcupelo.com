@@ -179,7 +179,7 @@ function toUtcIso(date: string, time?: string): string {
 // ---------- feed fetch (ISR with bundled fallback) ----------
 async function fetchFeed(): Promise<RawFeed> {
   try {
-    const res = await fetch(FEED_URL, { next: { revalidate: 1800 } });
+    const res = await fetch(FEED_URL, { next: { revalidate: 86400 } });
     if (res.ok) {
       const json = (await res.json()) as RawFeed;
       if (json?.matches?.length) return json;

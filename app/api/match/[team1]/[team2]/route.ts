@@ -2,6 +2,12 @@ import { NextResponse } from "next/server";
 import { getTeam, RATINGS_SOURCE } from "@/lib/teams";
 import { matchProbabilities, expectedSupremacy, HOME_ADVANTAGE } from "@/lib/elo";
 
+// Output depends only on bundled ratings, so let the CDN cache each URL
+// (query string included) for a day and serve stale for a week while it refreshes.
+const CACHE = {
+  "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+};
+
 // GET /api/match/ESP/BRA?venue=neutral|home
 export async function GET(
   request: Request,
@@ -13,7 +19,7 @@ export async function GET(
   if (!a || !b) {
     return NextResponse.json(
       { error: "One or both teams not found" },
-      { status: 404 }
+      { status: 404, headers: CACHE }
     );
   }
 
@@ -36,5 +42,5 @@ export async function GET(
       draw: Math.round(probs.draw * 1000) / 1000,
       teamBWin: Math.round(probs.loss * 1000) / 1000,
     },
-  });
+  }, { headers: CACHE });
 }
