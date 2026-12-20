@@ -7,9 +7,10 @@ import { CONFEDERATIONS, ratingTier, flagUrl, hostBadge } from "@/lib/teams";
 
 type Filter = "ALL" | Confederation;
 
-export default function RankingsTable({ teams }: { teams: Team[] }) {
+export default function RankingsTable({ teams, initial }: { teams: Team[]; initial?: number }) {
   const [filter, setFilter] = useState<Filter>("ALL");
   const [search, setSearch] = useState("");
+  const [expanded, setExpanded] = useState(false);
 
   const filtered = useMemo(() => {
     return teams.filter((t) => {
@@ -23,6 +24,10 @@ export default function RankingsTable({ teams }: { teams: Team[] }) {
       return true;
     });
   }, [teams, filter, search]);
+
+  // A shortened table still searches and filters every team.
+  const shortened = !!initial && !expanded && filter === "ALL" && !search && teams.length > initial;
+  const shown = shortened ? filtered.slice(0, initial) : filtered;
 
   return (
     <div className="bg-[var(--bg-card)] border border-[var(--border)] rounded-lg overflow-hidden">
@@ -73,7 +78,7 @@ export default function RankingsTable({ teams }: { teams: Team[] }) {
             </tr>
           </thead>
           <tbody>
-            {filtered.map((t) => {
+            {shown.map((t) => {
               const tier = ratingTier(t.rating);
               const conf = CONFEDERATIONS[t.confederation];
               const hb = t.host ? hostBadge(t.code) : null;
@@ -173,6 +178,14 @@ export default function RankingsTable({ teams }: { teams: Team[] }) {
           </tbody>
         </table>
       </div>
+      {shortened && (
+        <button
+          onClick={() => setExpanded(true)}
+          className="w-full px-3 py-3 text-sm font-semibold text-zinc-300 hover:bg-white/5 transition"
+        >
+          Show all {teams.length} teams
+        </button>
+      )}
     </div>
   );
 }

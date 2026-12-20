@@ -5,48 +5,13 @@ import { useEffect, useState } from "react";
 
 export type NewsItem = { emoji: string; text: string; href: string };
 
-// Static fallback headlines, used only when no live items are passed in.
-// The layout builds live items server-side from the tournament feed.
-const NEWS: NewsItem[] = [
-  {
-    emoji: "⚽",
-    text: "FIFA World Cup 2026 kicks off June 11, the first-ever 48-team tournament",
-    href: "/world-cup-2026",
-  },
-  {
-    emoji: "🥇",
-    text: "Spain tops the global Elo rankings at 2287 (12 Nov 2026)",
-    href: "/team/esp",
-  },
-  {
-    emoji: "📊",
-    text: "Polymarket favorites: Spain 17% · France 16% · England 11% · Portugal 10%",
-    href: "/world-cup-2026",
-  },
-  {
-    emoji: "🇺🇸🇨🇦🇲🇽",
-    text: "Hosted across the United States, Canada & Mexico · 16 host cities, 104 matches",
-    href: "/world-cup-2026",
-  },
-  {
-    emoji: "🔥",
-    text: "Argentina (2175) and England (2146) lead the chasing pack",
-    href: "/team/arg",
-  },
-  {
-    emoji: "⚔️",
-    text: "Run any matchup through the Elo predictor",
-    href: "/predict",
-  },
-];
-
 // Per-day dismissal: the ticker carries fresh headlines every day, so a
 // dismiss only silences it until tomorrow.
 function dismissKey(): string {
   return "wce_news_dismissed_" + new Date().toISOString().slice(0, 10);
 }
 
-export default function NewsBanner({ items }: { items?: NewsItem[] }) {
+export default function NewsBanner({ items }: { items: NewsItem[] }) {
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
@@ -60,10 +25,8 @@ export default function NewsBanner({ items }: { items?: NewsItem[] }) {
 
   if (dismissed) return null;
 
-  const feed = items && items.length ? items : NEWS;
-
   // Duplicate the list so the marquee loops seamlessly at translateX(-50%).
-  const loop = [...feed, ...feed];
+  const loop = [...items, ...items];
 
   return (
     <div className="news-marquee relative bg-[var(--wce-bg-true)] border-b border-[var(--border)] overflow-hidden">
@@ -81,7 +44,7 @@ export default function NewsBanner({ items }: { items?: NewsItem[] }) {
               boxShadow: "var(--wce-glow-magenta)",
             }}
           />
-          Live
+          Latest
         </div>
 
         <div

@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { TEAMS } from "@/lib/teams";
+import { TEAMS, RATINGS_SOURCE } from "@/lib/teams";
 
 export const alt = "World Cup Elo";
 export const size = { width: 1200, height: 630 };
@@ -32,7 +32,7 @@ export default async function Image() {
             </span>
           </div>
           <div style={{ fontSize: 32, color: "#9ca3af", marginTop: 12 }}>
-            Built for the road to the 2026 World Cup.
+            {`Ratings as of ${RATINGS_SOURCE.asOf}`}
           </div>
         </div>
         <div style={{ display: "flex", gap: 16, fontSize: 28 }}>
