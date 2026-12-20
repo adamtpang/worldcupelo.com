@@ -3,25 +3,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import NewsBanner, { type NewsItem } from "@/components/NewsBanner";
 import Emblem from "@/components/Emblem";
-import {
-  getTournament,
-  upcoming,
-  biggestMovers,
-  type Tournament,
-} from "@/lib/tournament";
-import { getWinnerMarket } from "@/lib/polymarket";
 import { TEAMS } from "@/lib/teams";
+import international from "@/data/international.json";
 import Script from "next/script";
 
 export const metadata: Metadata = {
-  title: "World Cup Elo · Live ELO Ratings for National Teams",
+  title: "World Cup Elo · Elo ratings for national football teams",
   description:
-    "Live Elo ratings for every men's national football team. Track form heading into the 2026 World Cup, compare any two teams head-to-head, and follow ratings updates after every international match.",
+    "Current Elo ratings for 98 men's national football teams. See the rankings, recent rating changes and results, and compare any two teams.",
   metadataBase: new URL("https://worldcupelo.com"),
   alternates: { canonical: "/" },
   openGraph: {
     title: "World Cup Elo",
-    description: "Elo ratings for every men's national football team",
+    description: "Elo ratings for men's national football teams",
     url: "https://worldcupelo.com",
     siteName: "World Cup Elo",
     type: "website",
@@ -29,113 +23,42 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "World Cup Elo",
-    description: "Elo ratings for every men's national football team",
+    description: "Elo ratings for men's national football teams",
   },
 };
 
-function fmtDelta(d: number, digits = 1): string {
-  return d >= 0 ? `+${d.toFixed(digits)}` : `−${Math.abs(d).toFixed(digits)}`;
-}
-
-// Build the live ticker headlines from the tournament state, server-side.
-async function buildLiveItems(t: Tournament): Promise<NewsItem[]> {
-  const items: NewsItem[] = [];
-
-  items.push({
-    emoji: "🏆",
-    text: `${t.stageNow} · ${t.playedCount} of ${t.fixtures.length} matches played`,
-    href: "/today",
-  });
-
-  const final = t.fixtures.find((f) => f.stage === "final");
-  if (final && !final.played && final.team1Name && final.team2Name) {
+// Ticker headlines, built from the bundled ratings and results.
+function tickerItems(): NewsItem[] {
+  const { moves, results, next } = international;
+  const items: NewsItem[] = TEAMS.slice(0, 3).map((t) => ({
+    emoji: "🏅",
+    text: `${t.name}: world no. ${t.rank} on ${t.rating}`,
+    href: `/team/${t.code.toLowerCase()}`,
+  }));
+  for (const t of moves.teams.slice(0, 3)) {
     items.push({
-      emoji: "🏆",
-      text: `${final.team1Name} vs ${final.team2Name}: the final, July 19`,
-      href: "/bracket",
+      emoji: t.to > t.from ? "📈" : "📉",
+      text: `${t.name} ${t.to > t.from ? "up" : "down"} ${Math.abs(t.to - t.from)} points to ${t.to}`,
+      href: `/team/${t.code.toLowerCase()}`,
     });
   }
-
-  for (const f of t.fixtures) {
-    if (f.stage !== "sf" || !f.played || !f.score) continue;
-    const [s1, s2] = f.score;
-    if (s1 === s2) continue;
-    const winner = s1 > s2 ? f.team1Name : f.team2Name;
-    const loser = s1 > s2 ? f.team2Name : f.team1Name;
+  for (const m of results.slice(0, 3)) {
     items.push({
-      emoji: "🔥",
-      text: `${winner} are through to the final: ${s1}-${s2} vs ${loser}`,
-      href: `/match/${f.slug}`,
+      emoji: "⚽",
+      text: `${m.home.name} ${m.score[0]}-${m.score[1]} ${m.away.name}`,
+      href: `/team/${(m.home.code ?? m.away.code ?? "esp").toLowerCase()}`,
     });
   }
-
-  const market = await getWinnerMarket();
-  if (market && market.length > 0) {
-    const top3 = market
-      .slice(0, 3)
-      .map((m) => `${m.team} ${Math.round(m.prob * 100)}%`)
-      .join(" · ");
-    items.push({
-      emoji: "📊",
-      text: `Polymarket: ${top3}`,
-      href: "/bracket",
-    });
-  }
-
-  for (const f of upcoming(t, 2)) {
-    let fav = "";
-    if (f.p1Win !== null && f.p2Win !== null) {
-      const lead =
-        f.p1Win >= f.p2Win
-          ? { name: f.team1Name, p: f.p1Win }
-          : { name: f.team2Name, p: f.p2Win };
-      fav = ` · ${lead.name} ${Math.round(lead.p * 100)}% by Elo`;
-    }
-    items.push({
-      emoji: "⏱️",
-      text: `Next: ${f.team1Name} vs ${f.team2Name}${fav}`,
-      href: `/match/${f.slug}`,
-    });
-  }
-
-  const mover = biggestMovers(t, 1)[0];
-  if (mover) {
-    const team = TEAMS.find((x) => x.code === mover.code);
-    if (team) {
-      items.push({
-        emoji: "📈",
-        text: `Biggest mover: ${team.name} ${fmtDelta(mover.delta, 0)} Elo over ${mover.playedCount} matches`,
-        href: `/team/${team.code.toLowerCase()}`,
-      });
-    }
-  }
-
-  const top = t.liveTeams[0];
-  if (top) {
-    items.push({
-      emoji: "🥇",
-      text: `${top.name} leads the world Elo rankings at ${top.rating}`,
-      href: `/team/${top.code.toLowerCase()}`,
-    });
-  }
-
-  items.push({
-    emoji: "⚔️",
-    text: "Run any matchup through the Elo predictor",
-    href: "/predict",
-  });
-
+  const top = [...next].sort((x, y) => y.ratings[0] + y.ratings[1] - x.ratings[0] - x.ratings[1])[0];
+  if (top) items.push({ emoji: "⏱️", text: `Coming up: ${top.home.name} v ${top.away.name}`, href: "/predict" });
   return items;
 }
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const t = await getTournament();
-  const liveItems = await buildLiveItems(t);
-
   return (
     <html lang="en">
       <head>
@@ -153,7 +76,7 @@ export default async function RootLayout({
         />
         <Script id="posthog-fleet" strategy="afterInteractive">{`(function(){if(window.__posthogFleet)return;window.__posthogFleet=1;var s=document.createElement('script');s.async=true;s.src='https://us-assets.i.posthog.com/static/array.js';s.onload=function(){if(!window.posthog||!window.posthog.init)return;window.posthog.init('phc_FCpCP9mIsb9IcxpX0Qqi6FmJ48sVvscAYIrZmtRHIq4',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only',capture_pageview:'history_change',capture_pageleave:true,autocapture:false,disable_session_recording:true,disable_surveys:true,loaded:function(p){p.register({site:location.hostname})}});};document.head.appendChild(s);})();`}</Script>
         <div className="min-h-screen flex flex-col">
-          <NewsBanner items={liveItems} />
+          <NewsBanner items={tickerItems()} />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
@@ -167,18 +90,24 @@ function Header() {
   return (
     <header className="border-b border-[var(--border)] bg-[var(--bg)]/80 backdrop-blur-xl sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group">
+        <Link href="/" className="flex items-center gap-2 group shrink-0">
           <Emblem size={28} className="shrink-0" />
           <span className="font-display font-extrabold text-[15px] tracking-tight">
             worldcup<span className="gold-text">elo</span>
           </span>
         </Link>
-        <nav className="flex items-center gap-1 text-[13px] font-medium">
+        <nav className="flex items-center gap-1 text-[13px] font-medium min-w-0 overflow-x-auto whitespace-nowrap">
           <Link
-            href="/today"
+            href="/rankings"
             className="px-3 py-1.5 rounded-md text-zinc-300 hover:text-white hover:bg-white/5 transition"
           >
-            Today
+            Rankings
+          </Link>
+          <Link
+            href="/predict"
+            className="px-3 py-1.5 rounded-md text-zinc-300 hover:text-white hover:bg-white/5 transition"
+          >
+            Predict
           </Link>
           <Link
             href="/arena"
@@ -193,26 +122,14 @@ function Header() {
             Bracket
           </Link>
           <Link
-            href="/rankings"
-            className="px-3 py-1.5 rounded-md text-zinc-300 hover:text-white hover:bg-white/5 transition"
-          >
-            Rankings
-          </Link>
-          <Link
             href="/world-cup-2026"
             className="px-3 py-1.5 rounded-md text-zinc-300 hover:text-white hover:bg-white/5 transition"
           >
             <span className="hidden sm:inline">World Cup </span>2026
           </Link>
           <Link
-            href="/predict"
-            className="px-3 py-1.5 rounded-md text-zinc-300 hover:text-white hover:bg-white/5 transition"
-          >
-            Predict
-          </Link>
-          <Link
             href="/methodology"
-            className="px-3 py-1.5 rounded-md text-zinc-300 hover:text-white hover:bg-white/5 transition hidden sm:block"
+            className="px-3 py-1.5 rounded-md text-zinc-300 hover:text-white hover:bg-white/5 transition"
           >
             Method
           </Link>

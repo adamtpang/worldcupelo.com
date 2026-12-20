@@ -1,6 +1,6 @@
 # worldcupelo.com
 
-Live Elo ratings for men's national football teams. Built for the road to the 2026 World Cup.
+Live Elo ratings for men's national football teams.
 
 🌐 Live at [worldcupelo.com](https://worldcupelo.com)
 
@@ -45,6 +45,8 @@ The Elo engine (`lib/elo.ts`) implements the World Football Elo methodology: log
 ## Data
 
 National team Elo ratings are based on the publicly published [World Football Elo Ratings](https://eloratings.net), the standard for national-team Elo.
+
+To refresh ratings, recent results and fixtures, run `node tools/refresh-ratings.mjs`, check the diff, then build and commit.
 
 **Phase 2 (data freshness pipeline — the real moat):** automated recompute after each international window via a match-data API (API-Football or the free Football-Data.org), persisted to Postgres, rebuilding the static ratings. This is what separates an evergreen tracker from a one-off World Cup page.
 

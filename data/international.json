@@ -1,0 +1,247 @@
+{
+  "asOf": "2026-12-17",
+  "lastMatch": "2026-12-13",
+  "moves": {
+    "since": "2026-11-12",
+    "teams": [
+      {
+        "code": "GER",
+        "name": "Germany",
+        "from": 1895,
+        "to": 1953
+      },
+      {
+        "code": "ALG",
+        "name": "Algeria",
+        "from": 1744,
+        "to": 1688
+      },
+      {
+        "code": "POR",
+        "name": "Portugal",
+        "from": 2055,
+        "to": 2005
+      },
+      {
+        "code": "BUL",
+        "name": "Bulgaria",
+        "from": 1450,
+        "to": 1401
+      },
+      {
+        "code": "LBY",
+        "name": "Libya",
+        "from": 1394,
+        "to": 1439
+      },
+      {
+        "code": "TUN",
+        "name": "Tunisia",
+        "from": 1533,
+        "to": 1488
+      }
+    ]
+  },
+  "results": [
+    {
+      "date": "2026-12-13",
+      "home": {
+        "code": "USA",
+        "name": "United States"
+      },
+      "away": {
+        "code": "JAM",
+        "name": "Jamaica"
+      },
+      "score": [
+        4,
+        0
+      ],
+      "competition": "Friendly",
+      "change": 5
+    },
+    {
+      "date": "2026-12-09",
+      "home": {
+        "code": "PER",
+        "name": "Peru"
+      },
+      "away": {
+        "code": "PAN",
+        "name": "Panama"
+      },
+      "score": [
+        4,
+        0
+      ],
+      "competition": "Friendly",
+      "change": 12
+    },
+    {
+      "date": "2026-11-17",
+      "home": {
+        "code": "MEX",
+        "name": "Mexico"
+      },
+      "away": {
+        "code": "JAM",
+        "name": "Jamaica"
+      },
+      "score": [
+        1,
+        0
+      ],
+      "competition": "CONCACAF Nations League",
+      "change": 4
+    },
+    {
+      "date": "2026-11-17",
+      "home": {
+        "code": "USA",
+        "name": "United States"
+      },
+      "away": {
+        "code": "HAI",
+        "name": "Haiti"
+      },
+      "score": [
+        2,
+        0
+      ],
+      "competition": "CONCACAF Nations League",
+      "change": 7
+    },
+    {
+      "date": "2026-11-17",
+      "home": {
+        "code": "DEN",
+        "name": "Denmark"
+      },
+      "away": {
+        "code": "NOR",
+        "name": "Norway"
+      },
+      "score": [
+        2,
+        3
+      ],
+      "competition": "European Nations League A",
+      "change": -26
+    },
+    {
+      "date": "2026-11-17",
+      "home": {
+        "code": "WAL",
+        "name": "Wales"
+      },
+      "away": {
+        "code": "POR",
+        "name": "Portugal"
+      },
+      "score": [
+        2,
+        3
+      ],
+      "competition": "European Nations League A",
+      "change": -9
+    }
+  ],
+  "next": [
+    {
+      "date": "2027-01-10",
+      "home": {
+        "code": "UAE",
+        "name": "United Arab Emirates"
+      },
+      "away": {
+        "code": "BIH",
+        "name": "Bosnia and Herzegovina"
+      },
+      "competition": "Friendly",
+      "ratings": [
+        1577,
+        1672
+      ]
+    },
+    {
+      "date": "2027-01-31",
+      "home": {
+        "code": "GUA",
+        "name": "Guatemala"
+      },
+      "away": {
+        "code": "MEX",
+        "name": "Mexico"
+      },
+      "competition": "Friendly",
+      "ratings": [
+        1502,
+        1842
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "home": {
+        "code": "ESP",
+        "name": "Spain"
+      },
+      "away": {
+        "code": "FRA",
+        "name": "France"
+      },
+      "competition": "European Nations League",
+      "ratings": [
+        2258,
+        2069
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "home": {
+        "code": "BEL",
+        "name": "Belgium"
+      },
+      "away": {
+        "code": "GER",
+        "name": "Germany"
+      },
+      "competition": "European Nations League",
+      "ratings": [
+        1994,
+        1953
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "home": {
+        "code": "USA",
+        "name": "United States"
+      },
+      "away": {
+        "code": "MEX",
+        "name": "Mexico"
+      },
+      "competition": "CONCACAF Nations League",
+      "ratings": [
+        1816,
+        1842
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "home": {
+        "code": "BIH",
+        "name": "Bosnia and Herzegovina"
+      },
+      "away": {
+        "code": "DEN",
+        "name": "Denmark"
+      },
+      "competition": "European Nations League A/B Play-off",
+      "ratings": [
+        1672,
+        1894
+      ]
+    }
+  ]
+}
